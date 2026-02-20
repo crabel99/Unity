@@ -1,10 +1,3 @@
-# =========================================================================
-#   Unity - A Test Framework for C
-#   ThrowTheSwitch.org
-#   Copyright (c) 2007-24 Mike Karlesky, Mark VanderVoord, & Greg Williams
-#   SPDX-License-Identifier: MIT
-# =========================================================================
-
 {
   "name": "Unity",
   "version": "2.6.0",
@@ -18,8 +11,27 @@
   },
   "frameworks": "*",
   "platforms": "*",
-  "headers": "unity.h",
+  "headers": [
+    "src/unity.h",
+    "src/unity_internals.h",
+    "extras/bdd/src/unity_bdd.h",
+    "extras/fixture/src/unity_fixture.h",
+    "extras/fixture/src/unity_fixture_internals.h",
+    "extras/memory/src/unity_memory.h"
+  ],
   "build": {
-    "extraScript": "platformio-build.py"
+    "includeDir": "src",
+    "flags": [
+      "-Iextras/bdd/src",
+      "-Iextras/fixture/src",
+      "-Iextras/memory/src"
+    ],
+    "srcDir": ".",
+    "srcFilter": [
+      "+<src/*.c>",
+      "+<extras/fixture/src/*.c>",
+      "+<extras/memory/src/*.c>",
+      "+<extras/bdd/src/*.c>"
+    ]
   }
 }
